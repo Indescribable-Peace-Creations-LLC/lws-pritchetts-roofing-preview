@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", Palatino, serif;
+  --color-slate-deep: #1b2428;
+  --color-slate-storm: #243036;
+  --color-slate-mid: #3a4a52;
+  --color-slate-soft: #5b6b73;
+  --color-copper: #a65d42;
+  --color-copper-dark: #864833;
+  --color-clay: #c48468;
+  --color-paper: #f6f3ee;
+  --color-paper-warm: #ece6dc;
+  --color-ink: #1c2428;
+  --color-muted: #4a575e;
+}
+
+html {
+  scroll-padding-top: 7.5rem;
+  scroll-padding-bottom: 5.5rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-copper);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.shingle-field {
+  background-color: var(--color-slate-storm);
+  background-image:
+    linear-gradient(180deg, rgba(27, 36, 40, 0.18), rgba(27, 36, 40, 0.55)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0 18px,
+      rgba(0, 0, 0, 0.08) 18px 36px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.04) 0 14px,
+      rgba(0, 0, 0, 0.12) 14px 28px
+    );
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 6.25rem;
+  }
+}
